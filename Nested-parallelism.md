@@ -1,0 +1,3 @@
+CUDA 5.0 introduced dynamic parallelism, where threads running on the device can launch kernels. This avoids unwanted threads being created, thus reduces associated overhead. In the segments linking GPU implementations, some kernels will benefit from the dynamic creation of threads. 
+
+In the opt branch of the segment linking CUDA implementation, hits in each lower module are compared with hits in its upper module to create mini doublets. The number of lower modules are roughly 13,296. Each module has up 100 hits to compare with. In reality, the innermost layers (layer 1/2) will contain 30-40 hits. As we go further and further outside (layer 5/6), the number drops to 3-4. 
