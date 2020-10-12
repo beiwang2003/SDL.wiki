@@ -1,4 +1,6 @@
-We use atomicAdd function to prevent race condition in finding the correct memory location to write mini-doublets, segments and triplets information. Since atomicAdd in global memory could be expensive, we explore it in shared memory. For example, in mini-doublets creation kernel, we request a dynamic shared memory of size `blocksize*(3*sizeof(unsigned int)+sizeof(short)+9*sizeof(float))` in bytes. When then assign them to the variables for mini-doublets within the kernel:
+We use atomicAdd function to prevent race condition in finding the correct memory location to write mini-doublets, segments and triplets information. Since atomicAdd in global memory could be expensive, we explore its usage in shared memory. 
+
+In mini-doublets creation kernel, we request a dynamic shared memory of size `blocksize*(3*sizeof(unsigned int)+sizeof(short)+9*sizeof(float))` in bytes. We then assign them to the variables for mini-doublets within the kernel:
 
 `extern __shared__ int shared_buffer[];`<br/>
 `unsigned int *hitInd_s = (unsigned int*)shared_buffer;`<br/>
