@@ -5,7 +5,7 @@ In the original design, we create 3D grid for both mini-doublet and segments cre
 dim3 nThreads(1,16,16);<br/>
 dim3 nBlocks(((nLowerModules * MAX_CONNECTED_MODULES)  % nThreads.x == 0 ? (nLowerModules * MAX_CONNECTED_MODULES)/nThreads.x : (nLowerModules * MAX_CONNECTED_MODULES)/nThreads.x + 1),(N_MAX_MD_PER_MODULES % nThreads.y == 0 ? N_MAX_MD_PER_MODULES/nThreads.y : N_MAX_MD_PER_MODULES/nThreads.y + 1), (N_MAX_MD_PER_MODULES % nThreads.z == 0 ? N_MAX_MD_PER_MODULES/nThreads.z : N_MAX_MD_PER_MODULES/nThreads.z + 1));
 
-The implementation details can be seen at version 7a69c in opt branch committed on Oct 8, 2020 (See here 
+The implementation details can be seen at version 7a69c in opt branch committed on Oct 8, 2020 (See [https://github.com/beiwang2003/SDL/commit/7a69c97a1ad6080231b4216f14f4004374e33f8e](here))
 ***
 
 The problem in the original design is the number of threads in y and z dimensions will be as large as N_MAX_HITS_PER_MODULE or N_MAX_MD_PER_MODULE (e.g., 100). However, most of the threads will remain idle after being created since the actual hits and mini-doublets number in the modules are much smaller than the maximal limits.
