@@ -21,4 +21,4 @@ Notes:
 In using nested parallelism and managed memory for mini-doublets creation kernel, we observe large performance variation (see [performance comparison](https://docs.google.com/document/d/1-lCM8PMZZi_uOkCVv5xX4ctkp6domjlj_CXMMLGHOvQ/edit). It is not clear what caused the large performance variation. 
 
 1. https://developer.nvidia.com/blog/a-cuda-dynamic-parallelism-case-study-panda/
-2. 
+2. https://developer.nvidia.com/blog/cuda-dynamic-parallelism-api-principles/
